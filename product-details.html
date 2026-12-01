@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Product details — Anji Shop" />
+  <title>Product Details — Anji Shop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="stylesheet" href="css/accessibility.css" />
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header role="banner">
+    <nav class="navbar" aria-label="Main navigation">
+      <div class="nav-container">
+        <a href="index.html" class="nav-logo" aria-label="Anji Shop — Go to homepage">
+          <i class="fas fa-shopping-bag" aria-hidden="true"></i> Anji Shop
+        </a>
+        <form class="nav-search" role="search" aria-label="Search products">
+          <label for="nav-search-input" class="sr-only">Search products</label>
+          <i class="fas fa-search nav-search-icon" aria-hidden="true"></i>
+          <input id="nav-search-input" type="search" name="q" class="nav-search-input" placeholder="Search products…" autocomplete="off" />
+        </form>
+        <button id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Open navigation menu">
+          <i class="fas fa-bars" aria-hidden="true"></i>
+        </button>
+        <div id="nav-menu" class="nav-links">
+          <a href="index.html"    class="nav-link">Home</a>
+          <a href="products.html" class="nav-link">Products</a>
+          <a href="index.html#categories" class="nav-link">Categories</a>
+          <a href="index.html#about"   class="nav-link">About</a>
+          <a href="index.html#contact" class="nav-link">Contact</a>
+          <div class="nav-auth-links"></div>
+        </div>
+        <div class="nav-actions">
+          <a href="cart.html" class="nav-action-btn" aria-label="Shopping cart">
+            <i class="fas fa-shopping-cart" aria-hidden="true"></i>
+            <span class="cart-count" style="display:none">0</span>
+          </a>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <div id="nav-overlay" class="nav-overlay" aria-hidden="true"></div>
+
+  <main id="main-content" tabindex="-1">
+    <div id="product-detail-wrap">
+      <!-- Page Header (dynamic) -->
+      <div class="page-header" id="detail-header">
+        <div class="container">
+          <nav class="breadcrumb" aria-label="Breadcrumb" id="detail-breadcrumb">
+            <a href="index.html">Home</a>
+            <span class="breadcrumb-sep" aria-hidden="true"><i class="fas fa-chevron-right"></i></span>
+            <a href="products.html">Products</a>
+            <span class="breadcrumb-sep" aria-hidden="true"><i class="fas fa-chevron-right"></i></span>
+            <span id="detail-breadcrumb-name" aria-current="page">Loading…</span>
+          </nav>
+        </div>
+      </div>
+
+      <!-- Product Detail -->
+      <section class="section" aria-labelledby="product-title">
+        <div class="container">
+          <div class="product-detail-layout" id="product-detail-content">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Related Products -->
+      <section class="section section-alt" aria-labelledby="related-heading">
+        <div class="container">
+          <div class="section-header">
+            <h2 id="related-heading" class="section-title">Related Products</h2>
+            <p class="section-subtitle">You might also like</p>
+          </div>
+          <div id="related-products" class="products-grid" role="list" aria-label="Related products">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Not found fallback -->
+    <div id="product-not-found" style="display:none;text-align:center;padding:5rem 1rem;">
+      <i class="fas fa-exclamation-circle" style="font-size:3rem;color:var(--error)" aria-hidden="true"></i>
+      <h1 style="margin-top:1rem;">Product Not Found</h1>
+      <p style="color:var(--gray-500);margin:1rem 0;">The product you're looking for doesn't exist.</p>
+      <a href="products.html" class="btn btn-primary">Browse All Products</a>
+    </div>
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand-logo"><i class="fas fa-shopping-bag" aria-hidden="true"></i> Anji Shop</div>
+          <p class="footer-desc">Your one-stop destination for premium products at amazing prices.</p>
+        </div>
+        <div>
+          <h2 class="footer-col-title">Quick Links</h2>
+          <ul class="footer-links">
+            <li><a href="index.html"    class="footer-link">Home</a></li>
+            <li><a href="products.html" class="footer-link">Products</a></li>
+            <li><a href="cart.html"     class="footer-link">My Cart</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-col-title">Support</h2>
+          <ul class="footer-links">
+            <li><a href="#" class="footer-link">Help Center</a></li>
+            <li><a href="#" class="footer-link">Return Policy</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-col-title">Contact</h2>
+          <div class="footer-contact-item"><i class="fas fa-map-marker-alt" aria-hidden="true"></i><span>Vinjamur, Nellore District, Andhra Pradesh, India</span></div>
+          <div class="footer-contact-item"><i class="fas fa-phone" aria-hidden="true"></i><a href="tel:7416182532" style="color:inherit">7416182532</a></div>
+          <div class="footer-contact-item"><i class="fas fa-envelope" aria-hidden="true"></i><a href="mailto:anjaneyacrohets@gmail.com" style="color:inherit">anjaneyacrohets@gmail.com</a></div>
+        </div>
+      </div>
+      <div class="footer-bottom"><span>@ 2026  Anji Shop. All Rights Reserved. Designed &amp; Developed by Poornima</span></div>
+    </div>
+  </footer>
+
+  <button id="back-to-top" aria-label="Scroll back to top">
+    <i class="fas fa-chevron-up" aria-hidden="true"></i>
+  </button>
+
+  <script src="js/products.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+  (function() {
+    let qty = 1;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const params  = new URLSearchParams(window.location.search);
+      const id      = params.get('id');
+      const product = getProductById(id);
+
+      if (!product) {
+        document.getElementById('product-detail-wrap').style.display = 'none';
+        document.getElementById('product-not-found').style.display = 'block';
+        document.title = 'Not Found — Anji Shop';
+        return;
+      }
+
+      document.title = `${product.name} — Anji Shop`;
+      document.getElementById('detail-breadcrumb-name').textContent = product.name;
+
+      const discount = product.originalPrice
+        ? Math.round((1 - product.price / product.originalPrice) * 100)
+        : 0;
+
+      const stockStatus = product.stock >= 20
+        ? { cls: 'in-stock',  icon: 'fa-check-circle', text: 'In Stock' }
+        : product.stock > 0
+          ? { cls: 'low-stock', icon: 'fa-exclamation-circle', text: `Only ${product.stock} left` }
+          : { cls: 'out-stock', icon: 'fa-times-circle', text: 'Out of Stock' };
+
+      const catName = CATEGORIES.find(c => c.id === product.category)?.name || product.category;
+
+      document.getElementById('product-detail-content').innerHTML = `
+        <!-- Image -->
+        <div class="product-detail-img-wrap">
+          ${product.badge ? `<span class="product-badge" aria-label="Badge: ${product.badge}" style="position:absolute;top:1rem;left:1rem;z-index:1;">${product.badge}</span>` : ''}
+          <img
+            src="${product.image}"
+            alt="${product.name}"
+            class="product-detail-img"
+            id="main-product-img"
+            onerror="this.src='https://via.placeholder.com/600x600?text=Product+Image'"
+          />
+        </div>
+
+        <!-- Info -->
+        <div class="product-detail-info">
+          <span class="product-category">${catName}</span>
+          <h1 id="product-title" class="product-detail-title">${product.name}</h1>
+
+          <div class="product-detail-rating" aria-label="Rating: ${product.rating} out of 5 stars, ${product.reviews.toLocaleString()} reviews">
+            <span class="stars" aria-hidden="true">${generateStars(product.rating)}</span>
+            <span class="rating-value" style="color:var(--gray-700);font-weight:600;">${product.rating}</span>
+            <span style="color:var(--gray-400);font-size:0.9rem;">(${product.reviews.toLocaleString()} reviews)</span>
+          </div>
+
+          <div class="product-detail-price-row">
+            <span class="product-detail-price">${formatPrice(product.price)}</span>
+            ${product.originalPrice ? `<span class="product-detail-original">${formatPrice(product.originalPrice)}</span>` : ''}
+            ${discount ? `<span class="product-detail-badge">-${discount}% OFF</span>` : ''}
+          </div>
+
+          <div class="stock-badge ${stockStatus.cls}" aria-label="Stock status: ${stockStatus.text}">
+            <i class="fas ${stockStatus.icon}" aria-hidden="true"></i> ${stockStatus.text}
+          </div>
+
+          <p class="product-detail-desc">${product.description}</p>
+
+          <!-- Quantity -->
+          <div class="qty-selector">
+            <span class="form-label" id="qty-label">Quantity:</span>
+            <div class="qty-controls" role="group" aria-labelledby="qty-label">
+              <button class="qty-control-btn" id="qty-dec" aria-label="Decrease quantity" disabled>
+                <i class="fas fa-minus" aria-hidden="true"></i>
+              </button>
+              <input
+                type="number"
+                id="qty-display"
+                class="qty-display"
+                value="1"
+                min="1"
+                max="${product.stock}"
+                aria-label="Quantity"
+                ${product.stock === 0 ? 'disabled' : ''}
+              />
+              <button class="qty-control-btn" id="qty-inc" aria-label="Increase quantity" ${product.stock <= 1 ? 'disabled' : ''}>
+                <i class="fas fa-plus" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Actions -->
+          <div class="detail-actions">
+            <button
+              class="btn btn-primary btn-lg"
+              id="detail-add-to-cart"
+              data-id="${product.id}"
+              ${product.stock === 0 ? 'disabled aria-disabled="true"' : ''}
+              aria-label="Add ${product.name} to cart"
+            >
+              <i class="fas fa-cart-plus" aria-hidden="true"></i>
+              ${product.stock === 0 ? 'Out of Stock' : 'Add to Cart'}
+            </button>
+            <a href="cart.html" class="btn btn-outline btn-lg">
+              <i class="fas fa-shopping-cart" aria-hidden="true"></i> View Cart
+            </a>
+          </div>
+
+          <!-- Meta info -->
+          <div style="margin-top:1.5rem;padding-top:1rem;border-top:1px solid var(--gray-200);font-size:0.85rem;color:var(--gray-500);display:flex;flex-direction:column;gap:0.4rem;">
+            <span><strong>Category:</strong> ${catName}</span>
+            <span><strong>SKU:</strong> SKU-${product.id.toString().padStart(5,'0')}</span>
+            <span><strong>Free shipping</strong> on orders over ₹999</span>
+            <span><strong>30-day</strong> hassle-free returns</span>
+          </div>
+        </div>`;
+
+      // Quantity controls
+      const decBtn  = document.getElementById('qty-dec');
+      const incBtn  = document.getElementById('qty-inc');
+      const qtyDisp = document.getElementById('qty-display');
+
+      function updateQtyUI() {
+        qtyDisp.value = qty;
+        decBtn.disabled = qty <= 1;
+        incBtn.disabled = qty >= product.stock;
+      }
+
+      decBtn?.addEventListener('click', () => { if (qty > 1) { qty--; updateQtyUI(); } });
+      incBtn?.addEventListener('click', () => { if (qty < product.stock) { qty++; updateQtyUI(); } });
+      qtyDisp?.addEventListener('change', () => {
+        const v = parseInt(qtyDisp.value, 10);
+        if (!isNaN(v)) qty = Math.min(Math.max(1, v), product.stock);
+        updateQtyUI();
+      });
+
+      // Add to cart
+      document.getElementById('detail-add-to-cart')?.addEventListener('click', () => {
+        addToCart(product.id, qty);
+      });
+
+      // Related products
+      const related = getRelatedProducts(product.id, 4);
+      const relGrid = document.getElementById('related-products');
+      if (relGrid) {
+        relGrid.innerHTML = related.length
+          ? related.map(buildProductCard).join('')
+          : '<p style="grid-column:1/-1;color:var(--gray-500)">No related products found.</p>';
+      }
+
+      // Nav search
+      const navSearch = document.getElementById('nav-search-input');
+      if (navSearch) {
+        navSearch.addEventListener('keydown', e => {
+          if (e.key === 'Enter' && navSearch.value.trim()) {
+            window.location.href = `products.html?q=${encodeURIComponent(navSearch.value.trim())}`;
+          }
+        });
+      }
+    });
+  })();
+  </script>
+</body>
+</html>
+

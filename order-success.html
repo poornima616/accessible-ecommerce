@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Order placed successfully — Anji Shop" />
+  <title>Order Confirmed — Anji Shop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="stylesheet" href="css/accessibility.css" />
+</head>
+<body class="success-page">
+
+  <main id="main-content" tabindex="-1" style="width:100%;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:2rem 1rem;">
+    <div class="success-card">
+
+      <!-- Success Icon (animated) -->
+      <div class="success-icon" role="img" aria-label="Order confirmed checkmark">
+        <i class="fas fa-check" aria-hidden="true"></i>
+      </div>
+
+      <h1 class="success-title">Order Confirmed!</h1>
+      <p class="success-desc" id="success-desc">
+        Thank you for your purchase! Your order has been placed and will be processed shortly.
+      </p>
+
+      <!-- Order ID -->
+      <div>
+        <p style="font-size:.85rem;color:var(--gray-500);margin-bottom:.35rem;">Your Order ID:</p>
+        <div class="success-order-id" id="order-id" aria-live="polite">—</div>
+      </div>
+
+      <!-- Order Details (from localStorage) -->
+      <div id="order-details" style="margin:1.5rem 0;text-align:left;background:var(--gray-50);border:1px solid var(--gray-200);border-radius:var(--radius-lg);padding:1rem;">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- What Happens Next -->
+      <div style="text-align:left;margin-bottom:1.5rem;font-size:.88rem;color:var(--gray-600);">
+        <strong style="display:block;margin-bottom:.5rem;color:var(--gray-800);">What happens next?</strong>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:.35rem;">
+          <li><i class="fas fa-envelope" style="color:var(--primary);width:16px" aria-hidden="true"></i> You'll receive a confirmation email shortly</li>
+          <li><i class="fas fa-box" style="color:var(--primary);width:16px" aria-hidden="true"></i> Your order will be processed within 1–2 business days</li>
+          <li><i class="fas fa-shipping-fast" style="color:var(--primary);width:16px" aria-hidden="true"></i> Standard delivery takes 3–7 business days</li>
+        </ul>
+      </div>
+
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+        <a href="index.html" class="btn btn-primary">
+          <i class="fas fa-home" aria-hidden="true"></i> Continue Shopping
+        </a>
+        <a href="products.html" class="btn btn-outline">
+          <i class="fas fa-shopping-bag" aria-hidden="true"></i> More Products
+        </a>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="js/products.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Load last order
+      let order;
+      try { order = JSON.parse(localStorage.getItem('shop_last_order')); } catch {}
+
+      const orderIdEl = document.getElementById('order-id');
+      const detailsEl = document.getElementById('order-details');
+      const descEl    = document.getElementById('success-desc');
+
+      if (order) {
+        // Set order ID
+        if (orderIdEl) orderIdEl.textContent = order.id;
+
+        // Update greeting
+        if (descEl && order.firstName) {
+          descEl.textContent = `Thank you, ${order.firstName}! Your order has been placed and will be processed shortly.`;
+        }
+
+        // Show order items
+        if (detailsEl && order.items) {
+          const itemsHTML = order.items.map(i => `
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:.35rem 0;border-bottom:1px solid var(--gray-200);font-size:.85rem;">
+              <span>${escapeHtml(i.name)} <span style="color:var(--gray-400);">×${i.qty}</span></span>
+              <span style="font-weight:600;">${formatPrice(i.price * i.qty)}</span>
+            </div>
+          `).join('');
+
+          const subtotal = order.items.reduce((s,i) => s + i.price * i.qty, 0);
+          const shipping = subtotal >= 999 ? 0 : 99;
+          const tax      = subtotal * 0.18;
+          const total    = subtotal + shipping + tax;
+
+          detailsEl.innerHTML = itemsHTML + `
+            <div style="display:flex;justify-content:space-between;padding:.5rem 0 0;font-weight:700;color:var(--gray-900);">
+              <span>Total</span>
+              <span>${formatPrice(total)}</span>
+            </div>
+          `;
+        }
+
+        // Expected delivery
+        const delivDate = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
+        const formatted = delivDate.toLocaleDateString('en-US', { weekday:'long', month:'long', day:'numeric' });
+        const eta = document.createElement('p');
+        eta.style.cssText = 'text-align:center;font-size:.82rem;color:var(--gray-500);margin-bottom:1rem;';
+        eta.innerHTML = `<i class="fas fa-calendar" aria-hidden="true"></i> Estimated delivery by <strong>${formatted}</strong>`;
+        detailsEl.parentNode.insertBefore(eta, detailsEl.nextSibling);
+
+      } else {
+        // No order found — show generic message
+        if (orderIdEl) orderIdEl.textContent = 'N/A';
+        if (detailsEl) detailsEl.style.display = 'none';
+      }
+
+      // Animate success icon
+      const icon = document.querySelector('.success-icon');
+      if (icon) {
+        icon.style.animation = 'successPop 0.5s ease forwards';
+      }
+    });
+
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    function formatPrice(p) {
+      return '₹' + Number(p).toLocaleString('en-IN', {
+        maximumFractionDigits: 2,
+        minimumFractionDigits: 2
+      });
+    }
+  </script>
+
+  <style>
+    @keyframes successPop {
+      0%   { transform: scale(0); opacity: 0; }
+      70%  { transform: scale(1.15); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</body>
+</html>
+

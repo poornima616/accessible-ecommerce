@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Anji Shop — Premium e-commerce store. Discover electronics, clothing, footwear, bags, home goods, and sports equipment." />
+  <title>Anji Shop — Shop the Best Deals Online</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="stylesheet" href="css/accessibility.css" />
+</head>
+<body>
+
+  <!-- Skip Navigation -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- NAVBAR -->
+  <header role="banner">
+    <nav class="navbar" aria-label="Main navigation">
+      <div class="nav-container">
+
+        <!-- Logo -->
+        <a href="index.html" class="nav-logo" aria-label="Anji Shop — Go to homepage">
+          <i class="fas fa-shopping-bag" aria-hidden="true"></i>
+          Anji Shop
+        </a>
+
+        <!-- Search -->
+        <form class="nav-search" role="search" action="products.html" method="get" aria-label="Search products">
+          <label for="nav-search-input" class="sr-only">Search products</label>
+          <i class="fas fa-search nav-search-icon" aria-hidden="true"></i>
+          <input
+            id="nav-search-input"
+            type="search"
+            name="q"
+            class="nav-search-input"
+            placeholder="Search products…"
+            autocomplete="off"
+            aria-label="Search products"
+          />
+        </form>
+
+        <!-- Mobile Toggle -->
+        <button
+          id="nav-toggle"
+          class="nav-toggle"
+          aria-expanded="false"
+          aria-controls="nav-menu"
+          aria-label="Open navigation menu"
+        >
+          <i class="fas fa-bars" aria-hidden="true"></i>
+        </button>
+
+        <!-- Nav Links -->
+        <div id="nav-menu" class="nav-links" role="list">
+          <a href="index.html"    class="nav-link" role="listitem">Home</a>
+          <a href="products.html" class="nav-link" role="listitem">Products</a>
+          <a href="#categories"   class="nav-link" role="listitem">Categories</a>
+          <a href="#about"        class="nav-link" role="listitem">About</a>
+          <a href="#contact"      class="nav-link" role="listitem">Contact</a>
+
+          <!-- Auth links (populated by JS) -->
+          <div class="nav-auth-links"></div>
+        </div>
+
+        <!-- Cart icon -->
+        <div class="nav-actions">
+          <a href="cart.html" class="nav-action-btn" aria-label="Shopping cart">
+            <i class="fas fa-shopping-cart" aria-hidden="true"></i>
+            <span class="cart-count" aria-label="Cart: 0 items" style="display:none">0</span>
+          </a>
+        </div>
+
+      </div>
+    </nav>
+  </header>
+
+  <!-- Nav Overlay (mobile) -->
+  <div id="nav-overlay" class="nav-overlay" aria-hidden="true"></div>
+
+  <!-- MAIN CONTENT -->
+  <main id="main-content" tabindex="-1">
+
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero-container">
+        <div class="hero-content">
+          <div class="hero-badge" aria-label="New season sale">
+            <i class="fas fa-bolt" aria-hidden="true"></i> New Season, New Deals
+          </div>
+          <h1 id="hero-heading" class="hero-title">
+            Shop Smarter,<br><span class="highlight">Live Better</span>
+          </h1>
+          <p class="hero-desc">
+            Discover thousands of premium products at unbeatable prices. From the latest electronics to trendy fashion — all in one place.
+          </p>
+          <div class="hero-cta">
+            <a href="products.html" class="btn btn-primary btn-lg">
+              <i class="fas fa-shopping-bag" aria-hidden="true"></i> Shop Now
+            </a>
+            <a href="products.html" class="btn btn-outline btn-lg">
+              View Deals
+            </a>
+          </div>
+          <div class="hero-stats" role="list" aria-label="Store statistics">
+            <div role="listitem">
+              <div class="hero-stat-num">50K+</div>
+              <div class="hero-stat-label">Happy Customers</div>
+            </div>
+            <div role="listitem">
+              <div class="hero-stat-num">10K+</div>
+              <div class="hero-stat-label">Products</div>
+            </div>
+            <div role="listitem">
+              <div class="hero-stat-num">4.9★</div>
+              <div class="hero-stat-label">Average Rating</div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-image-wrap" aria-hidden="true">
+          <img
+            src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=800&q=80"
+            alt="Woman shopping online with bags"
+            class="hero-img"
+            loading="eager"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES STRIP -->
+    <section class="features-strip" aria-label="Store features">
+      <div class="container">
+        <ul class="features-strip-grid" role="list">
+          <li class="feature-item">
+            <i class="fas fa-shipping-fast" aria-hidden="true"></i>
+            <div>
+              <div class="feature-label">Free Shipping</div>
+              <div style="font-size:.75rem;opacity:.8">On orders over ₹999</div>
+            </div>
+          </li>
+          <li class="feature-item">
+            <i class="fas fa-undo" aria-hidden="true"></i>
+            <div>
+              <div class="feature-label">Easy Returns</div>
+              <div style="font-size:.75rem;opacity:.8">30-day return policy</div>
+            </div>
+          </li>
+          <li class="feature-item">
+            <i class="fas fa-lock" aria-hidden="true"></i>
+            <div>
+              <div class="feature-label">Secure Payment</div>
+              <div style="font-size:.75rem;opacity:.8">SSL encrypted checkout</div>
+            </div>
+          </li>
+          <li class="feature-item">
+            <i class="fas fa-headset" aria-hidden="true"></i>
+            <div>
+              <div class="feature-label">24/7 Support</div>
+              <div style="font-size:.75rem;opacity:.8">Always here to help</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- FEATURED PRODUCTS -->
+    <section class="section" aria-labelledby="featured-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Handpicked For You</span>
+          <h2 id="featured-heading" class="section-title">Featured Products</h2>
+          <p class="section-subtitle">Our team selects the very best from thousands of products</p>
+        </div>
+        <div id="featured-products" class="products-grid" role="list" aria-label="Featured products">
+          <!-- Rendered by JS -->
+        </div>
+        <div class="section-footer">
+          <a href="products.html" class="btn btn-outline btn-lg">View All Products <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHOP BY CATEGORY -->
+    <section class="section section-alt" id="categories" aria-labelledby="categories-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Browse</span>
+          <h2 id="categories-heading" class="section-title">Shop by Category</h2>
+          <p class="section-subtitle">Find exactly what you're looking for</p>
+        </div>
+        <div id="categories-grid" class="categories-grid" role="list" aria-label="Product categories">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- BEST SELLERS -->
+    <section class="section" aria-labelledby="bestsellers-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Most Popular</span>
+          <h2 id="bestsellers-heading" class="section-title">Best Sellers</h2>
+          <p class="section-subtitle">The products our customers love most</p>
+        </div>
+        <div id="bestseller-products" class="products-grid" role="list" aria-label="Best selling products">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- CUSTOMER REVIEWS -->
+    <section class="section section-alt" aria-labelledby="reviews-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Testimonials</span>
+          <h2 id="reviews-heading" class="section-title">What Our Customers Say</h2>
+          <p class="section-subtitle">Real reviews from real people</p>
+        </div>
+        <div class="reviews-grid" role="list" aria-label="Customer reviews">
+          <article class="review-card" role="listitem">
+            <div class="review-stars" aria-label="5 out of 5 stars">
+              <i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i>
+              <i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i>
+              <i class="fas fa-star" aria-hidden="true"></i>
+            </div>
+            <p class="review-text">"Absolutely love my new headphones! The noise cancellation is incredible and delivery was faster than expected. Anji Shop is now my go-to online store."</p>
+            <div class="review-author">
+              <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80" alt="Sarah M." class="review-avatar" />
+              <div>
+                <div class="review-name">Sarah M.</div>
+                <div class="review-date">November 2026</div>
+              </div>
+            </div>
+          </article>
+          <article class="review-card" role="listitem">
+            <div class="review-stars" aria-label="5 out of 5 stars">
+              <i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i>
+              <i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i>
+              <i class="fas fa-star" aria-hidden="true"></i>
+            </div>
+            <p class="review-text">"Great selection and prices. I bought a fitness watch and it arrived well-packaged. The website is super easy to navigate and the checkout is smooth!"</p>
+            <div class="review-author">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" alt="James K." class="review-avatar" />
+              <div>
+                <div class="review-name">James K.</div>
+                <div class="review-date">October 2026</div>
+              </div>
+            </div>
+          </article>
+          <article class="review-card" role="listitem">
+            <div class="review-stars" aria-label="4 out of 5 stars">
+              <i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i>
+              <i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i>
+              <i class="far fa-star" aria-hidden="true"></i>
+            </div>
+            <p class="review-text">"Really impressed with the quality of products here. The leather backpack I ordered is exactly as shown in the photos. Excellent quality for the price!"</p>
+            <div class="review-author">
+              <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80" alt="Priya R." class="review-avatar" />
+              <div>
+                <div class="review-name">Priya R.</div>
+                <div class="review-date">October 2026</div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section class="newsletter-section" aria-labelledby="newsletter-heading">
+      <div class="container">
+        <span class="section-eyebrow" style="background:rgba(255,255,255,0.2);color:#fff;">Stay in the Loop</span>
+        <h2 id="newsletter-heading" class="newsletter-title">Get Exclusive Deals & Offers</h2>
+        <p class="newsletter-desc">Subscribe to our newsletter and be the first to know about flash sales, new arrivals, and exclusive discounts.</p>
+        <form id="newsletter-form" class="newsletter-form" novalidate aria-label="Newsletter subscription form">
+          <label for="newsletter-email" class="sr-only">Email address</label>
+          <input
+            id="newsletter-email"
+            type="email"
+            class="newsletter-input"
+            placeholder="Enter your email address"
+            autocomplete="email"
+            required
+            aria-required="true"
+          />
+          <button type="submit" class="btn btn-secondary btn-lg">
+            <i class="fas fa-paper-plane" aria-hidden="true"></i> Subscribe
+          </button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer" id="contact" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand-logo">
+            <i class="fas fa-shopping-bag" aria-hidden="true"></i> Anji Shop
+          </div>
+          <p class="footer-desc">Your one-stop destination for premium products at amazing prices. Quality, convenience, and trust — all in one place.</p>
+          <div class="footer-socials" aria-label="Social media links">
+            <a href="#" class="footer-social-link" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+            <a href="#" class="footer-social-link" aria-label="Twitter / X"><i class="fab fa-twitter" aria-hidden="true"></i></a>
+            <a href="#" class="footer-social-link" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+            <a href="#" class="footer-social-link" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+          </div>
+        </div>
+        <div>
+          <h3 class="footer-col-title">Quick Links</h3>
+          <ul class="footer-links" role="list">
+            <li><a href="index.html"    class="footer-link">Home</a></li>
+            <li><a href="products.html" class="footer-link">Products</a></li>
+            <li><a href="cart.html"     class="footer-link">My Cart</a></li>
+            <li><a href="login.html"    class="footer-link">Login</a></li>
+            <li><a href="register.html" class="footer-link">Register</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-col-title">Support</h3>
+          <ul class="footer-links" role="list">
+            <li><a href="#" class="footer-link">Help Center</a></li>
+            <li><a href="#" class="footer-link">Shipping Policy</a></li>
+            <li><a href="#" class="footer-link">Return Policy</a></li>
+            <li><a href="#" class="footer-link">Track Order</a></li>
+            <li><a href="#" class="footer-link">Privacy Policy</a></li>
+          </ul>
+        </div>
+        <div id="about">
+          <h3 class="footer-col-title">Contact Us</h3>
+          <div class="footer-contact-item"><i class="fas fa-map-marker-alt" aria-hidden="true"></i><span>Vinjamur, Nellore District, Andhra Pradesh, India</span></div>
+          <div class="footer-contact-item"><i class="fas fa-phone" aria-hidden="true"></i><a href="tel:7416182532" style="color:inherit">7416182532</a></div>
+          <div class="footer-contact-item"><i class="fas fa-envelope" aria-hidden="true"></i><a href="mailto:anjaneyacrohets@gmail.com" style="color:inherit">anjaneyacrohets@gmail.com</a></div>
+          <div class="footer-contact-item"><i class="fas fa-clock" aria-hidden="true"></i><span>Mon–Sat, 9am–7pm IST</span></div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>@ 2026  Anji Shop. All Rights Reserved. Designed &amp; Developed by Poornima</span>
+        <span>Built with <i class="fas fa-heart" aria-hidden="true" style="color:#ef4444"></i> for accessibility &amp; great UX</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back To Top -->
+  <button id="back-to-top" aria-label="Scroll back to top">
+    <i class="fas fa-chevron-up" aria-hidden="true"></i>
+  </button>
+
+  <!-- Scripts (order matters: products data first, then app utilities, then page JS) -->
+  <script src="js/products.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    // ---- Home Page Init ----
+    document.addEventListener('DOMContentLoaded', () => {
+
+      // Handle nav search redirect
+      const navSearch = document.getElementById('nav-search-input');
+      if (navSearch) {
+        navSearch.addEventListener('keydown', e => {
+          if (e.key === 'Enter' && navSearch.value.trim()) {
+            window.location.href = `products.html?q=${encodeURIComponent(navSearch.value.trim())}`;
+          }
+        });
+      }
+
+      // Featured Products
+      const featuredGrid = document.getElementById('featured-products');
+      if (featuredGrid) {
+        const featured = PRODUCTS.filter(p => p.featured).slice(0, 4);
+        featuredGrid.innerHTML = featured.map(buildProductCard).join('');
+      }
+
+      // Categories
+      const catGrid = document.getElementById('categories-grid');
+      if (catGrid) {
+        catGrid.innerHTML = CATEGORIES.map(cat => `
+          <a href="products.html?cat=${cat.id}" class="category-card" role="listitem" aria-label="Browse ${cat.name}">
+            <div class="category-icon" style="background:${cat.color}" aria-hidden="true">
+              <i class="fas ${cat.icon}"></i>
+            </div>
+            <span class="category-name">${cat.name}</span>
+          </a>
+        `).join('');
+      }
+
+      // Best Sellers
+      const bestsellersGrid = document.getElementById('bestseller-products');
+      if (bestsellersGrid) {
+        const bestsellers = PRODUCTS.filter(p => p.bestseller).slice(0, 4);
+        bestsellersGrid.innerHTML = bestsellers.map(buildProductCard).join('');
+      }
+    });
+  </script>
+</body>
+</html>
+

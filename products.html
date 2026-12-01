@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Browse all products at Anji Shop. Filter by category, sort by price, and find exactly what you need." />
+  <title>Products — Anji Shop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="stylesheet" href="css/accessibility.css" />
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header role="banner">
+    <nav class="navbar" aria-label="Main navigation">
+      <div class="nav-container">
+        <a href="index.html" class="nav-logo" aria-label="Anji Shop — Go to homepage">
+          <i class="fas fa-shopping-bag" aria-hidden="true"></i> Anji Shop
+        </a>
+        <form class="nav-search" role="search" aria-label="Search products" id="nav-search-form">
+          <label for="nav-search-input" class="sr-only">Search products</label>
+          <i class="fas fa-search nav-search-icon" aria-hidden="true"></i>
+          <input id="nav-search-input" type="search" name="q" class="nav-search-input" placeholder="Search products…" autocomplete="off" />
+        </form>
+        <button id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Open navigation menu">
+          <i class="fas fa-bars" aria-hidden="true"></i>
+        </button>
+        <div id="nav-menu" class="nav-links">
+          <a href="index.html"    class="nav-link">Home</a>
+          <a href="products.html" class="nav-link">Products</a>
+          <a href="index.html#categories" class="nav-link">Categories</a>
+          <a href="index.html#about"   class="nav-link">About</a>
+          <a href="index.html#contact" class="nav-link">Contact</a>
+          <div class="nav-auth-links"></div>
+        </div>
+        <div class="nav-actions">
+          <a href="cart.html" class="nav-action-btn" aria-label="Shopping cart">
+            <i class="fas fa-shopping-cart" aria-hidden="true"></i>
+            <span class="cart-count" aria-label="Cart: 0 items" style="display:none">0</span>
+          </a>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <div id="nav-overlay" class="nav-overlay" aria-hidden="true"></div>
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="container">
+      <h1 class="page-header-title">All Products</h1>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <span class="breadcrumb-sep" aria-hidden="true"><i class="fas fa-chevron-right"></i></span>
+        <span aria-current="page">Products</span>
+      </nav>
+    </div>
+  </div>
+
+  <main id="main-content" tabindex="-1">
+    <section class="section" aria-labelledby="products-heading">
+      <div class="container">
+
+        <!-- Mobile Filter Toggle -->
+        <div style="display:flex;justify-content:flex-end;margin-bottom:1rem;" class="mobile-filter-toggle-wrap">
+          <button id="mobile-filter-toggle" class="btn btn-ghost" aria-expanded="false" aria-controls="filters-sidebar" style="display:none">
+            <i class="fas fa-filter" aria-hidden="true"></i> Filters
+          </button>
+        </div>
+
+        <div class="products-layout">
+
+          <!-- FILTERS SIDEBAR -->
+          <aside id="filters-sidebar" class="filters-sidebar" aria-label="Product filters">
+            <h2 class="filter-title"><i class="fas fa-filter" aria-hidden="true"></i> Filters</h2>
+
+            <!-- Search -->
+            <div class="filter-group">
+              <div class="filter-group-label" id="search-label">Search</div>
+              <div class="search-bar-wrap">
+                <i class="fas fa-search" aria-hidden="true"></i>
+                <label for="product-search" class="sr-only">Search products by name</label>
+                <input
+                  id="product-search"
+                  type="search"
+                  class="form-input"
+                  placeholder="Search products…"
+                  aria-label="Search products by name"
+                  autocomplete="off"
+                />
+              </div>
+            </div>
+
+            <!-- Category -->
+            <div class="filter-group" role="group" aria-labelledby="cat-filter-label">
+              <div class="filter-group-label" id="cat-filter-label">Category</div>
+              <label class="filter-option">
+                <input type="radio" name="category" value="all" checked /> All Categories
+              </label>
+              <label class="filter-option">
+                <input type="radio" name="category" value="electronics" /> Electronics
+              </label>
+              <label class="filter-option">
+                <input type="radio" name="category" value="clothing" /> Clothing
+              </label>
+              <label class="filter-option">
+                <input type="radio" name="category" value="footwear" /> Footwear
+              </label>
+              <label class="filter-option">
+                <input type="radio" name="category" value="bags" /> Bags
+              </label>
+              <label class="filter-option">
+                <input type="radio" name="category" value="home" /> Home &amp; Kitchen
+              </label>
+              <label class="filter-option">
+                <input type="radio" name="category" value="sports" /> Sports
+              </label>
+            </div>
+
+            <!-- Price Range -->
+            <div class="filter-group" role="group" aria-labelledby="price-filter-label">
+              <div class="filter-group-label" id="price-filter-label">Price Range</div>
+              <label class="filter-option">
+                <input type="radio" name="price" value="all" checked /> All Prices
+              </label>
+              <label class="filter-option">
+                <input type="radio" name="price" value="0-800" /> Under ₹800
+              </label>
+              <label class="filter-option">
+                <input type="radio" name="price" value="800-1500" /> ₹800 – ₹1,500
+              </label>
+              <label class="filter-option">
+                <input type="radio" name="price" value="1500-2500" /> ₹1,500 – ₹2,500
+              </label>
+              <label class="filter-option">
+                <input type="radio" name="price" value="2500+" /> ₹2,500 and above
+              </label>
+            </div>
+
+            <!-- Reset -->
+            <button id="reset-filters" class="btn btn-ghost" style="width:100%;justify-content:center;">
+              <i class="fas fa-times" aria-hidden="true"></i> Reset Filters
+            </button>
+          </aside>
+
+          <!-- PRODUCTS SECTION -->
+          <div>
+            <!-- Toolbar -->
+            <div class="products-toolbar" role="toolbar" aria-label="Product filtering and sorting controls">
+              <span id="products-count" class="products-count" aria-live="polite" aria-atomic="true">
+                Showing all products
+              </span>
+              <label for="sort-select" class="sr-only">Sort products by</label>
+              <select id="sort-select" class="sort-select" aria-label="Sort products">
+                <option value="default">Sort: Default</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="rating">Top Rated</option>
+                <option value="name-asc">Name: A–Z</option>
+                <option value="name-desc">Name: Z–A</option>
+              </select>
+            </div>
+
+            <!-- Products Grid -->
+            <div id="products-grid" class="products-grid" role="list" aria-label="Product listings">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand-logo"><i class="fas fa-shopping-bag" aria-hidden="true"></i> Anji Shop</div>
+          <p class="footer-desc">Your one-stop destination for premium products at amazing prices.</p>
+          <div class="footer-socials" aria-label="Social media links">
+            <a href="#" class="footer-social-link" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+            <a href="#" class="footer-social-link" aria-label="Twitter"><i class="fab fa-twitter" aria-hidden="true"></i></a>
+            <a href="#" class="footer-social-link" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+          </div>
+        </div>
+        <div>
+          <h2 class="footer-col-title">Quick Links</h2>
+          <ul class="footer-links">
+            <li><a href="index.html"    class="footer-link">Home</a></li>
+            <li><a href="products.html" class="footer-link">Products</a></li>
+            <li><a href="cart.html"     class="footer-link">My Cart</a></li>
+            <li><a href="login.html"    class="footer-link">Login</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-col-title">Support</h2>
+          <ul class="footer-links">
+            <li><a href="#" class="footer-link">Help Center</a></li>
+            <li><a href="#" class="footer-link">Return Policy</a></li>
+            <li><a href="#" class="footer-link">Track Order</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-col-title">Contact</h2>
+          <div class="footer-contact-item"><i class="fas fa-map-marker-alt" aria-hidden="true"></i><span>Vinjamur, Nellore District, Andhra Pradesh, India</span></div>
+          <div class="footer-contact-item"><i class="fas fa-phone" aria-hidden="true"></i><a href="tel:7416182532" style="color:inherit">7416182532</a></div>
+          <div class="footer-contact-item"><i class="fas fa-envelope" aria-hidden="true"></i><a href="mailto:anjaneyacrohets@gmail.com" style="color:inherit">anjaneyacrohets@gmail.com</a></div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>@ 2026  Anji Shop. All Rights Reserved. Designed &amp; Developed by Poornima</span>
+      </div>
+    </div>
+  </footer>
+
+  <button id="back-to-top" aria-label="Scroll back to top">
+    <i class="fas fa-chevron-up" aria-hidden="true"></i>
+  </button>
+
+  <script src="js/products.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+  /**
+   * Products page: search, filter, sort, render
+   */
+  (function() {
+    let currentProducts = [...PRODUCTS];
+    let activeSearch   = '';
+    let activeCategory = 'all';
+    let activePrice    = 'all';
+    let activeSort     = 'default';
+
+    function applyFiltersAndRender() {
+      let list = [...PRODUCTS];
+
+      // Search
+      if (activeSearch) {
+        const q = activeSearch.toLowerCase();
+        list = list.filter(p =>
+          p.name.toLowerCase().includes(q) ||
+          p.description.toLowerCase().includes(q) ||
+          p.category.toLowerCase().includes(q)
+        );
+      }
+
+      // Category
+      if (activeCategory !== 'all') {
+        list = list.filter(p => p.category === activeCategory);
+      }
+
+      // Price
+      if (activePrice !== 'all') {
+        const [min, max] = activePrice.split('-').map(Number);
+        list = list.filter(p => {
+          if (activePrice === '2500+') return p.price >= 2500;
+          return p.price >= min && p.price <= max;
+        });
+      }
+
+      // Sort
+      switch (activeSort) {
+        case 'price-asc':  list.sort((a,b) => a.price - b.price); break;
+        case 'price-desc': list.sort((a,b) => b.price - a.price); break;
+        case 'rating':     list.sort((a,b) => b.rating - a.rating); break;
+        case 'name-asc':   list.sort((a,b) => a.name.localeCompare(b.name)); break;
+        case 'name-desc':  list.sort((a,b) => b.name.localeCompare(a.name)); break;
+        default: break;
+      }
+
+      currentProducts = list;
+      renderProducts(list);
+    }
+
+    function renderProducts(list) {
+      const grid = document.getElementById('products-grid');
+      const countEl = document.getElementById('products-count');
+      if (!grid) return;
+
+      if (list.length === 0) {
+        grid.innerHTML = `
+          <div class="no-results" style="grid-column:1/-1" role="status" aria-live="polite">
+            <i class="fas fa-search" aria-hidden="true"></i>
+            <h3>No products found</h3>
+            <p>Try adjusting your search or filters.</p>
+            <button class="btn btn-primary mt-md" onclick="resetFilters()">Reset Filters</button>
+          </div>`;
+      } else {
+        grid.innerHTML = list.map(buildProductCard).join('');
+      }
+
+      if (countEl) {
+        countEl.textContent = `Showing ${list.length} of ${PRODUCTS.length} products`;
+      }
+    }
+
+    function resetFilters() {
+      activeSearch   = '';
+      activeCategory = 'all';
+      activePrice    = 'all';
+      activeSort     = 'default';
+
+      const searchEl = document.getElementById('product-search');
+      if (searchEl) searchEl.value = '';
+      document.querySelectorAll('input[name="category"]').forEach(r => { r.checked = r.value === 'all'; });
+      document.querySelectorAll('input[name="price"]').forEach(r => { r.checked = r.value === 'all'; });
+      const sortEl = document.getElementById('sort-select');
+      if (sortEl) sortEl.value = 'default';
+      applyFiltersAndRender();
+    }
+    window.resetFilters = resetFilters;
+
+    // Check URL params (from home page category or search links)
+    function readURLParams() {
+      const params = new URLSearchParams(window.location.search);
+      const q   = params.get('q');
+      const cat = params.get('cat');
+      if (q) {
+        activeSearch = q;
+        const el = document.getElementById('product-search');
+        if (el) el.value = q;
+      }
+      if (cat) {
+        activeCategory = cat;
+        const el = document.querySelector(`input[name="category"][value="${cat}"]`);
+        if (el) el.checked = true;
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      readURLParams();
+      applyFiltersAndRender();
+
+      // Search (debounced)
+      const searchEl = document.getElementById('product-search');
+      if (searchEl) {
+        searchEl.addEventListener('input', debounce(() => {
+          activeSearch = searchEl.value.trim();
+          applyFiltersAndRender();
+        }, 300));
+      }
+
+      // Nav search bar
+      const navSearchEl = document.getElementById('nav-search-input');
+      if (navSearchEl) {
+        navSearchEl.addEventListener('input', debounce(() => {
+          activeSearch = navSearchEl.value.trim();
+          const sideEl = document.getElementById('product-search');
+          if (sideEl) sideEl.value = activeSearch;
+          applyFiltersAndRender();
+        }, 300));
+      }
+
+      // Category filter
+      document.querySelectorAll('input[name="category"]').forEach(radio => {
+        radio.addEventListener('change', () => {
+          activeCategory = radio.value;
+          applyFiltersAndRender();
+        });
+      });
+
+      // Price filter
+      document.querySelectorAll('input[name="price"]').forEach(radio => {
+        radio.addEventListener('change', () => {
+          activePrice = radio.value;
+          applyFiltersAndRender();
+        });
+      });
+
+      // Sort
+      const sortEl = document.getElementById('sort-select');
+      if (sortEl) {
+        sortEl.addEventListener('change', () => {
+          activeSort = sortEl.value;
+          applyFiltersAndRender();
+        });
+      }
+
+      // Reset
+      const resetBtn = document.getElementById('reset-filters');
+      if (resetBtn) resetBtn.addEventListener('click', resetFilters);
+
+      // Mobile filter toggle
+      const mobileToggle = document.getElementById('mobile-filter-toggle');
+      const sidebar = document.getElementById('filters-sidebar');
+      if (mobileToggle && sidebar) {
+        if (window.innerWidth <= 768) {
+          mobileToggle.style.display = 'inline-flex';
+          sidebar.style.display = 'none';
+        }
+        mobileToggle.addEventListener('click', () => {
+          const isVisible = sidebar.style.display !== 'none';
+          sidebar.style.display = isVisible ? 'none' : 'block';
+          mobileToggle.setAttribute('aria-expanded', !isVisible);
+        });
+      }
+    });
+  })();
+  </script>
+</body>
+</html>
+

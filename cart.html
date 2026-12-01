@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Your shopping cart — Anji Shop" />
+  <title>Shopping Cart — Anji Shop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="stylesheet" href="css/accessibility.css" />
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header role="banner">
+    <nav class="navbar" aria-label="Main navigation">
+      <div class="nav-container">
+        <a href="index.html" class="nav-logo" aria-label="Anji Shop — Go to homepage">
+          <i class="fas fa-shopping-bag" aria-hidden="true"></i> Anji Shop
+        </a>
+        <form class="nav-search" role="search" aria-label="Search products">
+          <label for="nav-search-input" class="sr-only">Search products</label>
+          <i class="fas fa-search nav-search-icon" aria-hidden="true"></i>
+          <input id="nav-search-input" type="search" name="q" class="nav-search-input" placeholder="Search products…" autocomplete="off" />
+        </form>
+        <button id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Open navigation menu">
+          <i class="fas fa-bars" aria-hidden="true"></i>
+        </button>
+        <div id="nav-menu" class="nav-links">
+          <a href="index.html"    class="nav-link">Home</a>
+          <a href="products.html" class="nav-link">Products</a>
+          <a href="index.html#categories" class="nav-link">Categories</a>
+          <a href="index.html#about"   class="nav-link">About</a>
+          <a href="index.html#contact" class="nav-link">Contact</a>
+          <div class="nav-auth-links"></div>
+        </div>
+        <div class="nav-actions">
+          <a href="cart.html" class="nav-action-btn" aria-label="Shopping cart" aria-current="page">
+            <i class="fas fa-shopping-cart" aria-hidden="true"></i>
+            <span class="cart-count" style="display:none">0</span>
+          </a>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <div id="nav-overlay" class="nav-overlay" aria-hidden="true"></div>
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="container">
+      <h1 class="page-header-title">
+        <i class="fas fa-shopping-cart" aria-hidden="true"></i> Shopping Cart
+      </h1>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <span class="breadcrumb-sep" aria-hidden="true"><i class="fas fa-chevron-right"></i></span>
+        <span aria-current="page">Cart</span>
+      </nav>
+    </div>
+  </div>
+
+  <main id="main-content" tabindex="-1">
+    <div class="container" style="padding-top:0;padding-bottom:3rem;">
+
+      <!-- Empty Cart State -->
+      <div id="empty-cart" role="status" aria-live="polite">
+        <i class="fas fa-shopping-cart" aria-hidden="true"></i>
+        <h2>Your cart is empty</h2>
+        <p>Looks like you haven't added anything to your cart yet.</p>
+        <a href="products.html" class="btn btn-primary btn-lg mt-md">
+          <i class="fas fa-shopping-bag" aria-hidden="true"></i> Start Shopping
+        </a>
+      </div>
+
+      <!-- Cart Content -->
+      <div id="cart-wrap" class="cart-layout" style="display:none">
+        <!-- Cart Items -->
+        <div>
+          <div class="cart-items-container">
+            <!-- Column headers (desktop only) -->
+            <div class="cart-items-header" aria-hidden="true">
+              <span>Product</span>
+              <span></span>
+              <span>Quantity</span>
+              <span>Subtotal</span>
+              <span></span>
+            </div>
+
+            <div id="cart-items" role="list" aria-label="Cart items" aria-live="polite">
+              <!-- Rendered by cart.js -->
+            </div>
+          </div>
+
+          <!-- Cart Actions -->
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:1rem;flex-wrap:wrap;gap:0.75rem;">
+            <a href="products.html" class="btn btn-ghost">
+              <i class="fas fa-arrow-left" aria-hidden="true"></i> Continue Shopping
+            </a>
+            <button id="clear-cart-btn" class="btn btn-danger btn-sm" aria-label="Clear all items from cart">
+              <i class="fas fa-trash" aria-hidden="true"></i> Clear Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Cart Summary -->
+        <aside id="cart-summary" aria-label="Order summary">
+          <div class="cart-summary-box">
+            <h2 class="cart-summary-title">Order Summary</h2>
+            <p id="cart-item-count" style="font-size:.85rem;color:var(--gray-500);margin-bottom:.75rem;">0 items</p>
+
+            <div class="summary-row">
+              <span>Subtotal</span>
+              <span id="cart-subtotal">₹0.00</span>
+            </div>
+            <div class="summary-row">
+              <span>Shipping</span>
+              <span id="cart-shipping">—</span>
+            </div>
+            <div class="summary-row">
+              <span>Tax (18% GST)</span>
+              <span id="cart-tax">₹0.00</span>
+            </div>
+            <div class="summary-row total">
+              <span>Total</span>
+              <span id="cart-total">₹0.00</span>
+            </div>
+
+            <p id="shipping-note" aria-live="polite" style="font-size:.8rem;color:var(--success);margin-top:.5rem;"></p>
+
+            <a href="checkout.html" class="btn btn-primary btn-lg" style="width:100%;justify-content:center;margin-top:1.25rem;">
+              <i class="fas fa-lock" aria-hidden="true"></i> Proceed to Checkout
+            </a>
+
+            <!-- Payment icons -->
+            <div style="display:flex;align-items:center;justify-content:center;gap:.5rem;margin-top:1rem;flex-wrap:wrap;">
+              <i class="fab fa-cc-visa"       style="font-size:1.6rem;color:#1a1f71" aria-label="Visa accepted"></i>
+              <i class="fab fa-cc-mastercard" style="font-size:1.6rem;color:#eb001b" aria-label="Mastercard accepted"></i>
+              <i class="fab fa-cc-amex"       style="font-size:1.6rem;color:#2e77bc" aria-label="American Express accepted"></i>
+              <i class="fab fa-cc-paypal"     style="font-size:1.6rem;color:#003087" aria-label="PayPal accepted"></i>
+            </div>
+            <p style="font-size:.75rem;color:var(--gray-400);text-align:center;margin-top:.5rem;">
+              <i class="fas fa-lock" aria-hidden="true"></i> Secure SSL encrypted checkout
+            </p>
+          </div>
+        </aside>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand-logo"><i class="fas fa-shopping-bag" aria-hidden="true"></i> Anji Shop</div>
+          <p class="footer-desc">Your one-stop destination for premium products at amazing prices.</p>
+        </div>
+        <div>
+          <h2 class="footer-col-title">Quick Links</h2>
+          <ul class="footer-links">
+            <li><a href="index.html"    class="footer-link">Home</a></li>
+            <li><a href="products.html" class="footer-link">Products</a></li>
+            <li><a href="login.html"    class="footer-link">Login</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-col-title">Support</h2>
+          <ul class="footer-links">
+            <li><a href="#" class="footer-link">Help Center</a></li>
+            <li><a href="#" class="footer-link">Return Policy</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-col-title">Contact</h2>
+          <div class="footer-contact-item"><i class="fas fa-map-marker-alt" aria-hidden="true"></i><span>Vinjamur, Nellore District, Andhra Pradesh, India</span></div>
+          <div class="footer-contact-item"><i class="fas fa-phone" aria-hidden="true"></i><a href="tel:7416182532" style="color:inherit">7416182532</a></div>
+          <div class="footer-contact-item"><i class="fas fa-envelope" aria-hidden="true"></i><a href="mailto:anjaneyacrohets@gmail.com" style="color:inherit">anjaneyacrohets@gmail.com</a></div>
+        </div>
+      </div>
+      <div class="footer-bottom"><span>@ 2026  Anji Shop. All Rights Reserved. Designed &amp; Developed by Poornima</span></div>
+    </div>
+  </footer>
+
+  <button id="back-to-top" aria-label="Scroll back to top">
+    <i class="fas fa-chevron-up" aria-hidden="true"></i>
+  </button>
+
+  <script src="js/products.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/cart.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Clear cart
+      document.getElementById('clear-cart-btn')?.addEventListener('click', () => {
+        if (getCart().length === 0) return;
+        if (confirm('Are you sure you want to remove all items from your cart?')) {
+          clearCart();
+          renderCart();
+          showToast('Cart cleared.', 'info');
+        }
+      });
+
+      // Nav search
+      const navSearch = document.getElementById('nav-search-input');
+      if (navSearch) {
+        navSearch.addEventListener('keydown', e => {
+          if (e.key === 'Enter' && navSearch.value.trim()) {
+            window.location.href = `products.html?q=${encodeURIComponent(navSearch.value.trim())}`;
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>
